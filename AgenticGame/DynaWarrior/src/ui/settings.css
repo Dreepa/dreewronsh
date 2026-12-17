@@ -1,0 +1,105 @@
+/* ---------- Spielmenü, Einstellungen, Speicherplätze (src/ui/settingsUi.ts) ---------- */
+#sysmenu {
+  position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center;
+  background: radial-gradient(#02040a99, #02040af0); backdrop-filter: blur(4px);
+}
+#sysmenu.open { display: flex; }
+
+.dialog.sys-pause { width: min(420px, 92vw); }
+.dialog.sys-pause .choices.col button { width: 100%; }
+.dialog.sys-pause .keys { margin: 0; }
+.sys-why { margin: 14px 0 0 !important; color: var(--gold); }
+.dialog.sys-confirm { width: min(520px, 92vw); }
+.dialog.sys-confirm p { margin: 0; }
+
+/* Fester Rahmen: Kopf, Reiter und Fußzeile bleiben stehen, nur der Inhalt rollt – und das Fenster
+   springt beim Wechsel des Reiters nicht in der Größe. */
+.dialog.sys {
+  width: min(880px, 94vw); height: min(680px, 92vh); max-height: 92vh; padding: 22px 28px 18px;
+  display: flex; flex-direction: column; overflow: hidden; line-height: 1.45;
+}
+.dialog.sys h1 { flex: none; margin-bottom: 10px; }
+.sys-tabs { flex: none; display: flex; gap: 4px; border-bottom: 1px solid var(--line2); margin-bottom: 4px; }
+.sys-tabs button { clip-path: none; border-bottom: 0; padding: 8px 20px; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; background: #0a131f; color: var(--dim); }
+.sys-tabs button.on { background: #0c2b40; color: #fff; border-color: var(--cyan); box-shadow: inset 0 2px 0 var(--cyan); font-weight: 600; }
+.sys-body { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 10px 8px 0; margin-right: -10px; }
+.sys-foot { flex: none; display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.sys-foot button { padding: 9px 18px; font-size: 14px; white-space: nowrap; }
+.sys-note { flex: 1; min-width: 0; font-size: 12.5px; color: var(--dim); }
+.sys-note.ok { color: var(--good); }
+.sys-note.warn { color: var(--gold); }
+
+.sys-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 6px 24px; align-items: center; padding: 10px 0; border-bottom: 1px solid #111d2b; }
+.sys-label b { display: block; font-size: 14.5px; font-weight: 500; color: #e6eef6; }
+.sys-label small { display: block; margin-top: 1px; font-size: 12px; line-height: 1.4; color: var(--dim); }
+.sys-ctl { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
+.sys-ctl output { flex: none; width: 52px; text-align: right; font-size: 14px; color: #fff; font-variant-numeric: tabular-nums; }
+
+.sys-ctl input[type='range'] { flex: 1; min-width: 0; height: 22px; margin: 0; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.sys-ctl input[type='range']::-webkit-slider-runnable-track { height: 6px; background: #101a27; border: 1px solid #25405a; }
+.sys-ctl input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 12px; height: 20px; margin-top: -8px; background: var(--cyan); border: 1px solid #021018;
+  box-shadow: 0 0 10px #19e3ff88;
+}
+.sys-ctl input[type='range']:focus-visible { outline: 1px solid var(--cyan); outline-offset: 3px; }
+.sys-ctl input[type='range'][disabled] { opacity: 0.35; cursor: not-allowed; }
+
+button.sys-switch { display: flex; align-items: center; gap: 10px; min-width: 104px; padding: 6px 12px 6px 8px; clip-path: none; }
+button.sys-switch i { position: relative; flex: none; width: 34px; height: 16px; background: #101a27; border: 1px solid #2a4560; }
+button.sys-switch i::after { content: ''; position: absolute; left: 1px; top: 1px; width: 14px; height: 12px; background: #5b6f86; transition: left 0.12s, background 0.12s; }
+button.sys-switch.on { border-color: var(--cyan); color: #fff; background: #0c2b40; font-weight: 600; }
+button.sys-switch.on:hover:not([disabled]) { background: #12304a; }
+button.sys-switch.on i { border-color: var(--cyan); }
+button.sys-switch.on i::after { left: 17px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+.sys-seg { display: flex; }
+.sys-seg.wrap { flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.sys-seg button { clip-path: none; padding: 6px 13px; font-size: 13px; white-space: nowrap; }
+.sys-seg:not(.wrap) button + button { border-left: 0; }
+
+.sys-body h2 { margin: 18px 0 8px; }
+.sys-binds { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; }
+.sys-bind { display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px; gap: 5px; align-items: center; font-size: 13.5px; }
+.sys-bind span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button.sys-key { clip-path: none; padding: 4px 4px; font-size: 13px; text-align: center; color: #fff; background: #0a131f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button.sys-key.none { color: #4f6378; }
+/* „Taste drücken …“ ist in manchen Sprachen länger als das Feld: kleiner und notfalls zweizeilig statt abgeschnitten. */
+button.sys-key.wait { border-color: var(--gold); color: var(--gold); background: #2a210d; font-size: 10.5px; line-height: 1.05; padding: 2px 3px; white-space: normal; text-overflow: clip; animation: breathe 1.4s infinite; }
+.sys-inline { display: flex; gap: 8px; margin: 8px 0 4px; }
+.sys-body > .keys { margin: 10px 0 0; line-height: 1.5; }
+
+/* Speicherplätze */
+.sys-saves .fieldrow { flex: none; margin: 8px 0 4px; }
+.sys-saves .mp-error { flex: none; margin: 8px 0 2px; }
+.sys-slots { display: flex; flex-direction: column; gap: 5px; padding-top: 6px; }
+.sys-slot {
+  display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) auto 168px; gap: 2px 14px; align-items: center;
+  min-height: 50px; padding: 6px 8px 6px 12px; border: 1px solid var(--line); border-left: 3px solid var(--line2); background: #09111ccc;
+}
+.sys-slot.ok { border-left-color: var(--cyan); }
+.sys-slot.auto.ok, .sys-slot.quick.ok { border-left-color: var(--gold); }
+.sys-slot.incompatible, .sys-slot.corrupt { border-left-color: var(--bad); }
+.sys-slot.empty { background: #070d15aa; }
+.sys-slot-name { min-width: 0; }
+.sys-slot-name b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sys-slot.empty .sys-slot-name b { color: var(--dim); font-weight: 400; }
+.sys-slot-name small { display: block; font-size: 11px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sys-slot-meta { min-width: 0; font-size: 13px; color: #a9bccd; }
+.sys-slot-meta .dim, .sys-slot time { color: var(--dim); }
+.sys-slot time { font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+.sys-slot-act { display: flex; justify-content: flex-end; gap: 6px; }
+.sys-slot-act button { padding: 6px 12px; font-size: 13px; white-space: nowrap; }
+button.sys-del { clip-path: none; padding: 3px 10px; font-size: 17px; line-height: 1.2; color: var(--dim); }
+.sys-status { display: block; }
+.sys-slot-meta .dim b { color: inherit !important; font-weight: 400; }
+button.sys-del:hover:not([disabled]) { background: var(--bad); border-color: var(--bad); color: #1a0306; }
+
+/* Hinweise für die ersten Züge abgeschaltet (Einstellungen → Spiel). */
+:root.no-hints #hint { display: none !important; }
+
+/* Weniger Bewegung (Einstellungen → Anzeige): keine blinkenden, zuckenden oder pulsierenden Flächen. */
+:root.calm .logo::before, :root.calm .logo::after { animation: none; display: none; }
+:root.calm .chip.alert, :root.calm .agent.strained .pt, :root.calm #hint, :root.calm button.sys-key.wait { animation: none; }
+:root.calm .dialog, :root.calm .title { animation: none; }
+:root.calm .toast { animation: toast-calm 5.2s forwards; }
+@keyframes toast-calm { 0% { opacity: 0; } 4%, 90% { opacity: 1; } 100% { opacity: 0; } }

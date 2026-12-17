@@ -1,0 +1,78 @@
+{
+  "name": "dynawarrior",
+  "private": true,
+  "version": "0.1.0",
+  "description": "DynaWarrior - cyberpunk grand-strategy game (PLACEHOLDER: final wording by the owner)",
+  "author": "PLACEHOLDER - publisher name to be set by the owner",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "desktop": "npm run build && electron .",
+    "desktop:dev": "node desktop/dev.cjs",
+    "desktop:dev2": "node desktop/dev.cjs --second",
+    "relay": "node desktop/relay.cjs",
+    "desktop:icon": "node desktop/make-icon.cjs",
+    "dist:win": "npm run build && electron-builder --win --x64 --publish never",
+    "desktop:nosteam": "npm run build && electron . --dw-no-steam",
+    "steam:achievements": "node desktop/dev-achievements.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.3.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "build": {
+    "appId": "com.dynawarrior.game",
+    "productName": "DynaWarrior",
+    "asar": true,
+    "electronLanguages": [
+      "de",
+      "en-US",
+      "es",
+      "fr",
+      "ja",
+      "zh-CN"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "desktop"
+    },
+    "files": [
+      "dist/**",
+      "desktop/**",
+      "package.json",
+      "!desktop/dev.cjs",
+      "!desktop/make-icon.cjs",
+      "!desktop/icon.ico",
+      "!desktop/dev-achievements.mjs",
+      "!node_modules/steamworks.js/dist/linux64/**",
+      "!node_modules/steamworks.js/dist/osx/**",
+      "!node_modules/steamworks.js/dist/win64/*.lib",
+      "!node_modules/@types/**",
+      "!node_modules/undici-types/**",
+      "!**/steam_appid.txt"
+    ],
+    "win": {
+      "icon": "desktop/icon.ico",
+      "target": [
+        "dir",
+        "zip"
+      ],
+      "artifactName": "${productName}-${version}-win-${arch}.${ext}"
+    },
+    "asarUnpack": [
+      "node_modules/steamworks.js/dist/**"
+    ]
+  },
+  "dependencies": {
+    "steamworks.js": "0.4.0",
+    "ws": "^8.23.0"
+  }
+}

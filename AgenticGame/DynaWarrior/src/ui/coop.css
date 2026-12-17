@@ -1,0 +1,56 @@
+/* Koop: Verbündeten-Leiste, Signale, Überweisen-Dialog, Schlussbilanz des Bündnisses. */
+
+/* Zweite Zeile je Verbündetem in der Spielerleiste. */
+.netstrip .prow.ally { display: flex; align-items: center; gap: 8px; padding: 0 0 3px 14px; font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.netstrip .prow.ally .cr { color: var(--text); cursor: help; }
+.netstrip .prow.ally .ht, .netstrip .prow.ally .ag { cursor: help; }
+.netstrip .prow.ally .spacer { flex: 1; }
+.netstrip .prow.ally button.mini { padding: 0 6px; font-size: 10.5px; line-height: 16px; }
+.netstrip .prow.ally button.mini.gold { border-color: var(--gold); color: var(--gold); }
+.netstrip .prow.ally button.mini.gold:hover:not([disabled]) { background: var(--gold); color: #1a1202; }
+.netstrip .prow.ally.fallen .st { letter-spacing: 1px; text-transform: uppercase; font-size: 10px; }
+
+/* Lagebild: Seite und Lage der Verbündeten. */
+.card.faction .side { margin-top: 3px; font-size: 11px; color: var(--cyan); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card.faction .side.foe { color: var(--dim); }
+
+/* Sektorfenster: Signale und Agenten der Verbündeten. */
+h2 .pings { display: inline-flex; gap: 4px; }
+h2 .pings button.mini { padding: 0 6px; font-size: 10.5px; line-height: 17px; letter-spacing: 0.3px; text-transform: none; }
+h2 .pings button.mini.on { border-color: var(--gold); color: var(--gold); }
+.tr.mate, .tr.ping { font-size: 11.5px; }
+.tr.mate span, .tr.ping span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr.mate i, .tr.ping i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; transform: rotate(45deg); }
+.tr.mate.idle { color: var(--dim); }
+/* Die Klasse „help“ gehört sonst dem dreispaltigen Hilfe-Dialog (.help in style.css): Hier bleibt es eine Zeile. */
+.tr.ping.help { display: flex; color: var(--bad); }
+.tr.ping.target { color: var(--gold); }
+.tf.gold { color: var(--gold); }
+.tf.good, .hint.good { color: var(--good); }
+
+/* Agentenkarte: Schulterschluss. */
+.note.joint { margin-left: 6px; margin-right: auto; font-size: 9px; letter-spacing: 0.5px; cursor: help; }
+
+/* Überweisen-Dialog. */
+.dialog.give { width: min(700px, 94vw); }
+.dialog.give .picks { margin-bottom: 8px; }
+.give-row { display: flex; align-items: center; gap: 5px; margin: 7px 0; }
+.give-row label { width: 64px; flex: none; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); }
+.give-row .amt { min-width: 96px; flex: none; text-align: center; font-size: 16px; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.give-row button.mini { min-width: 46px; flex: none; padding: 3px 6px; font-variant-numeric: tabular-nums; }
+
+/* Lagebesprechung. */
+.card.brief.coop { grid-column: 1 / -1; margin: 10px 0 2px; border-left-color: var(--cyan); }
+.card.brief.coop p { margin: 4px 0; }
+
+/* Lobby: Modus. */
+/* Die Beschreibung des Modus ist Auskunft, kein Zierrat: Sie bricht um, statt mit Auslassungspunkten zu enden. */
+.picks.modes .pick small { color: var(--dim); white-space: normal; }
+
+/* Schlussbilanz. */
+.score.coop { margin-top: 12px; }
+.score.coop .tr.sub { padding-top: 0; margin-top: -2px; font-size: 11px; color: var(--dim); border-top: 0; }
+.score.coop .tr.contrib { border-bottom: 0; }
+/* Die Koop-Bilanz trägt mehr Zeilen: Bild flacher, und nur die gemeinsamen Zahlen als Kacheln (der eigene Anteil steht darunter). */
+.dialog.end.coop .art { height: 104px; object-fit: cover; }
+.dialog.end.coop .tally div:nth-child(n+4) { display: none; }
